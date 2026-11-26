@@ -1,0 +1,31 @@
+start: declaration* value
+
+declaration: value "->" NAME ";"
+
+?value: NUMBER     -> number
+      | STRING     -> string
+      | array
+      | dictionary
+      | expression
+
+array: "'(" value* ")"
+
+dictionary: "[" [pair ("," pair)*] "]"
+pair: NAME "=>" value
+
+expression: "!{" "+" operand operand "}" -> addition
+          | "!{" "pow" operand operand "}" -> power
+
+?operand: value
+        | NAME    -> reference
+        | INTEGER -> integer
+
+NUMBER.2: /[+-]?\d+\.?\d*[eE][+-]?\d+/
+INTEGER: /[+-]?\d+/
+NAME: /[a-zA-Z][a-zA-Z0-9]*/
+STRING: /@"[^"\r\n]*"/
+COMMENT: /NB\.[^\r\n]*/
+
+%import common.WS
+%ignore WS
+%ignore COMMENT
