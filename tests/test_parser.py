@@ -4,63 +4,73 @@ from src.parser import parse_config, ConfigError
 
 
 def test_number():
-    assert parse_config("2.5e3") == 2500.0
+    expected = 2500.0
+    assert parse_config("2.5e3") == expected
 
 
 def test_negative_number():
-    assert parse_config("-2e-1") == -0.2
+    expected = -0.2
+    assert parse_config("-2e-1") == expected
 
 
 def test_string():
-    assert parse_config('@"Hello"') == "Hello"
+    expected = "Hello"
+    assert parse_config('@"Hello"') == expected
 
 
 def test_comment():
-    assert parse_config("NB. Comment\n2e0") == 2.0
+    expected = 2.0
+    assert parse_config("NB. Comment\n2e0") == expected
 
 
 def test_array():
-    assert parse_config("'(1e0 2e0 3e0)") == [1, 2, 3]
+    expected = [1, 2, 3]
+    assert parse_config("'(1e0 2e0 3e0)") == expected
 
 
 def test_empty_array():
-    assert parse_config("'()") == []
+    expected = []
+    assert parse_config("'()") == expected
 
 
 def test_dictionary():
-    assert parse_config("[x => 2e0]") == {"x": 2}
+    expected = {"x": 2}
+    assert parse_config("[x => 2e0]") == expected
 
 
 def test_empty_dictionary():
-    assert parse_config("[]") == {}
+    expected = {}
+    assert parse_config("[]") == expected
 
 
 def test_nested_array():
-    assert parse_config("'(1e0 '(2e0 3e0))") == [1, [2, 3]]
+    expected = [1, [2, 3]]
+    assert parse_config("'(1e0 '(2e0 3e0))") == expected
 
 
 def test_nested_dictionary():
-    assert parse_config("[x => [y => 2e0]]") == {
-        "x": {"y": 2}
-    }
+    expected = {"x": {"y": 2}}
+    assert parse_config("[x => [y => 2e0]]") == expected
 
 
 def test_mixed_nesting():
-    assert parse_config("[x => '(1e0 [y => 2e0])]") == {
-        "x": [1, {"y": 2}]
-    }
+    expected = {"x": [1, {"y": 2}]}
+    assert parse_config("[x => '(1e0 [y => 2e0])]") == expected
 
 
 def test_addition():
-    assert parse_config("2e0 -> x; !{+ x 3}") == 5
+    expected = 5
+    assert parse_config("2e0 -> x; !{+ x 3}") == expected
 
 
 def test_power():
-    assert parse_config("2e0 -> x; !{pow x 3}") == 8
+    expected = 8
+    assert parse_config("2e0 -> x; !{pow x 3}") == expected
 
 
 def test_nested_expression():
-    assert parse_config("!{+ !{pow 2 3} 1}") == 9
+    expected = 9
+    assert parse_config("!{+ !{pow 2 3} 1}") == expected
 
 
 def test_unknown_constant():
